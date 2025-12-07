@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Admin Dashboard</title>
+
+    <meta charset="UTF-8">
+
+    <style>
+        body {
+            font-family: Arial;
+            background: #f4f4f4;
+            padding: 40px;
+        }
+
+        h2 {
+            text-align: center;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            background: white;
+            margin-top: 20px;
+        }
+
+        th, td {
+            padding: 10px;
+            border: 1px solid #ddd;
+            text-align: center;
+            vertical-align: top;
+        }
+
+        th {
+            background: #333;
+            color: white;
+        }
+    </style>
+</head>
+
+<body>
+
+<h2>Admin Dashboard - User Feedback</h2>
+
+<table>
+    <thead>
+        <tr>
+            <th>Rating</th>
+            <th>Review</th>
+            <th>AI Response</th>
+            <th>Time</th>
+        </tr>
+    </thead>
+    <tbody id="data"></tbody>
+</table>
+
+<script>
+async function loadData() {
+    try {
+        const res = await fetch("https://fynd-task2-backend.onrender.com/admin");
+        const data = await res.json();
+
+        const table = document.getElementById("data");
+        table.innerHTML = "";
+
+        data.forEach(d => {
+            table.innerHTML += `
+                <tr>
+                    <td>${d.rating}</td>
+                    <td>${d.review}</td>
+                    <td>${d.ai_response}</td>
+                    <td>${d.timestamp}</td>
+                </tr>
+            `;
+        });
+    } catch (error) {
+        console.error("Admin fetch failed:", error);
+    }
+}
+
+// ✅ Initial Load
+loadData();
+
+// ✅ Auto refresh every 3 seconds
+setInterval(loadData, 3000);
+</script>
+
+</body>
+</html>
